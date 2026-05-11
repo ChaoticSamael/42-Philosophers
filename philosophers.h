@@ -6,7 +6,7 @@
 /*   By: elangari <elangari@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 14:48:09 by elangari          #+#    #+#             */
-/*   Updated: 2026/05/11 15:04:49 by elangari         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:47:17 by elangari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ typedef struct s_data
 typedef struct s_philo
 {
 	int				id;
-	pthread_t		*philo;
 	t_prt_int		*fork_r;
 	t_prt_int		*fork_l;
 	int				ate_times;
@@ -83,10 +82,9 @@ int		would_be_int(char *str);
 int		check_args(int argc, char **argv);
 
 //Init
-void	create_mutex(t_data *ctx);
-void	monitoring_thread_init(t_philo *philo_s);
+int		create_mutex(t_data *ctx);
 void	create_philos(t_data *ctx, t_philo *philo_s);
-void	ctx_init(t_data *ctx, int argc, char **argv);
+int		ctx_init(t_data *ctx, int argc, char **argv);
 
 //Protected variables
 int		get_int(t_prt_int *pv);

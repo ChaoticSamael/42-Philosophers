@@ -6,7 +6,7 @@
 /*   By: elangari <elangari@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 14:47:35 by elangari          #+#    #+#             */
-/*   Updated: 2026/05/11 16:26:50 by elangari         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:50:44 by elangari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	join_philos(t_data *ctx)
 	int	i;
 
 	i = 0;
-	while (i <= ctx->number_of_philosophers)
+	while (i <= ctx->number_of_philosophers && ctx->philos[i])
 	{
 		if (pthread_join(ctx->philos[i], NULL))
 			printf("Failed to join thread\n");
@@ -87,23 +87,23 @@ int	main(int argc, char **argv)
 	(void)argc;
 	if (check_args(argc, argv))
 		return (1);
-	ctx_init(&ctx, argc, argv);
-	create_mutex(&ctx);
-	philo_s = malloc((ctx.number_of_philosophers + 1) * sizeof(t_philo));
-	if (!philo_s)
-		printf("Failed malloc\n");
-	else
+	if (ctx_init(&ctx, argc, argv))
+		return (1);
+	if (!create_mutex(&ctx))
 	{
-		create_philos(&ctx, philo_s);
-		join_philos(&ctx);
+		philo_s = malloc((ctx.number_of_philosophers + 1) * sizeof(t_philo));
+		if (!philo_s)
+			printf("Failed malloc\n");
+		else
+		{
+			create_philos(&ctx, philo_s);
+			join_philos(&ctx);
+		}
+		destroy_mutex(&ctx);
 		free(philo_s);
 	}
-	if (ctx.philos)
-		free(ctx.philos);
-	if (ctx.fork)
-		free(ctx.fork);
-	if (ctx.last_ate)
-		free(ctx.last_ate);
-	destroy_mutex(&ctx);
+	free(ctx.philos);
+	free(ctx.fork);
+	free(ctx.last_ate);
 	return (0);
 }
