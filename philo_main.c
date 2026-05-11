@@ -6,7 +6,7 @@
 /*   By: elangari <elangari@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 14:47:35 by elangari          #+#    #+#             */
-/*   Updated: 2026/05/11 15:14:56 by elangari         ###   ########.fr       */
+/*   Updated: 2026/05/11 16:26:50 by elangari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,12 +90,20 @@ int	main(int argc, char **argv)
 	ctx_init(&ctx, argc, argv);
 	create_mutex(&ctx);
 	philo_s = malloc((ctx.number_of_philosophers + 1) * sizeof(t_philo));
-	create_philos(&ctx, philo_s);
-	join_philos(&ctx);
-	free(ctx.philos);
-	free(philo_s);
-	free(ctx.fork);
-	free(ctx.last_ate);
+	if (!philo_s)
+		printf("Failed malloc\n");
+	else
+	{
+		create_philos(&ctx, philo_s);
+		join_philos(&ctx);
+		free(philo_s);
+	}
+	if (ctx.philos)
+		free(ctx.philos);
+	if (ctx.fork)
+		free(ctx.fork);
+	if (ctx.last_ate)
+		free(ctx.last_ate);
 	destroy_mutex(&ctx);
 	return (0);
 }
