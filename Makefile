@@ -25,7 +25,7 @@ obj/%.o: %.c
 	cc $(FLAGS) -c $^ -o $@
 
 clean:
-	rm -fr $(OBJ)
+	rm -fr $(OBJ) | rm -rf obj/
 
 fclean: clean
 	rm -fr $(NAME)
