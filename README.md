@@ -10,7 +10,7 @@ It presents **n** philosophers (at least one) sitting at a round table with a pl
 Each philosopher has a number ranging from 1 to _number\_of\_philosophers_. Philosopher number 1 sits next to philosopher number _number\_of\_philosophers_. Any other philosopher, numbered **n**, sits between philosopher **n** - 1 and philosopher **n** + 1.  
 There are also forks in the table, one for each philosopher, and each one is placed in between them as it's shown in the picture bellow.   
 ![Philosophers table](img/an_illustration_of_the_dining_philosophers_problem.png)  
-_(Having one plate of pasta in the middle, as the subject declares, or multiple, as in this image, does not change the simulation, and prefer best this way of visualizing it but, if you don't like it, feel free to look for other images or use your imagination ^^)._  
+_(Having one plate of pasta in the middle, as the subject declares, or multiple, as in this image, does not change the simulation, and i prefer this way of visualizing it but, if you don't like it, feel free to look for other images or use your imagination ^^)._  
 
 The philosophers take turns eating, thinking, and sleeping. While they are eating, they are not thinking nor sleeping; while thinking, they are not eating nor sleeping; and, of course, while sleeping, they are not eating nor thinking.  
 To eat they must have both the fork on their right and their left, they cannot pick any other fork.  
@@ -24,7 +24,7 @@ And, lastly, **philosophers should avoid dying!**
 	![Concurrency and parallelism comparation](img/concurrency_vs_parallelism.jpeg)
 
 * **Threads:**  
-	Independent unit of execution within a process. They can execute code instructions independently from and in parallel to other threads. Each philosopher is represented by a thread following a routine while an extra thread monitors them in case one dies.
+	Independent unit of execution within a process. They can execute code instructions independently from other threads. Each philosopher is represented by a thread following a routine while an extra thread monitors them in case one dies.
 
 * **Mutexes:**  
 	Used to temporarily block specific code sections so that only one thread can access it at a time.
@@ -42,9 +42,8 @@ And, lastly, **philosophers should avoid dying!**
 	Bug where the outcome of a situation depends on the timing or the order of uncontrollable events, like threads or processes. This, like data races, happens when two philosophers try to acces the same fork simultaneoulsy, and is also prevented by the use of mutexes.
 
 ## 🚀 **Instructions**
-<!-- ### Installation -->
 ### Compilation
-To compile this program just run `make` on the root directory of this repo. It is set to compile with _clang_ and the flags `-Wall -Wextra -Werror` as it is mandated by 42's norm. Each file binary will be created on the **obj** directory with the exception of the final program binary, which will be created on the root directory. If the **obj** directory does not exist it will be automatically created.
+To compile this program just run `make` on the root directory of this repo. It is set to compile with _clang_ and the flags `-Wall -Wextra -Werror` as it is mandated by 42's norm. Each binary file will be created on the **obj** directory with the exception of the final program binary, which will be created on the root directory. If the **obj** directory does not exist it will be automatically created.
 
 * Other compilation options include:
 	* `make debug` -> Compiles with the additional flags `-g3 -fsanitize=address`. Can be used with debbugging and/or compilation purposes.
