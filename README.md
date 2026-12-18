@@ -1,6 +1,6 @@
-_This proyect has been created as part of the 42 curriculum by elangari._
+_This proyect has been created as part of the 42 curriculum by elangari (ChaoticSamael)._
 
-# 📜🧵 Philosophers 🧵📜
+# 📜🧵 42-Philosophers 🧵📜 (tbr)
 
 ## 🌟 **Description**
 This proyect is a simulation of the philosophers problem using computer threads and, doing that, aid on the understanding of the [pthread library](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html) and of concepts like concurrency and parallelism. It's written in C (and Makefile).
